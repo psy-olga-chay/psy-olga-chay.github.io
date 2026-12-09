@@ -99,9 +99,9 @@ section{padding:76px 0;scroll-margin-top:84px}
 /* ---------- шапка ---------- */
 .header{
   position:fixed;top:0;left:0;right:0;z-index:50;
-  background:rgba(244,242,236,.92);
-  backdrop-filter:blur(8px);
-  -webkit-backdrop-filter:blur(8px);
+  background:rgba(244,242,236,.64);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);
 }
 .header-inner{max-width:1080px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px}
@@ -209,6 +209,7 @@ section{padding:76px 0;scroll-margin-top:84px}
 .btn:hover{background:var(--accent-dark);transform:translateY(-2px)}
 
 /* публикации */
+.publications-list{max-width:44em}.publications-list>summary{cursor:pointer;font-weight:600;padding:12px 0}.publications-list[open]>.pubs{margin-top:10px}
 .pubs{display:grid;gap:12px;max-width:44em}
 .pub{
   display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:var(--text);
@@ -245,7 +246,7 @@ section{padding:76px 0;scroll-margin-top:84px}
 @media (max-width:920px){
   .nav{
     position:fixed;top:64px;left:0;right:0;flex-direction:column;gap:0;
-    background:var(--bg-soft);border-bottom:1px solid var(--line);
+    background:rgba(250,249,245,.85);border-bottom:1px solid var(--line);text-align:center;
     padding:10px 24px 18px;display:none;
   }
   .header.menu-open .nav{display:flex}
@@ -282,6 +283,39 @@ section{padding:76px 0;scroll-margin-top:84px}
 .lightbox[hidden]{display:none}
 .lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 .lightbox-close{position:absolute;top:10px;right:16px;background:none;border:none;color:#fff;font-size:44px;line-height:1;cursor:pointer;padding:10px;font-family:inherit}
+.price-section,.zapis{text-align:center}
+.price-card{margin-inline:auto}
+.booking-dialog{box-sizing:border-box;width:min(580px,calc(100% - 24px));max-height:calc(100% - 24px);
+  padding:clamp(20px,5vw,36px);border:1px solid var(--line);border-radius:var(--radius);
+  color:var(--text);background:var(--bg);box-shadow:0 16px 60px #0003;overscroll-behavior:contain}
+.booking-dialog::backdrop{background:rgba(26,35,40,.55)}
+body:has(.booking-dialog[open]){overflow:hidden}
+.booking-dialog h2{margin:0 42px 8px 0;line-height:1.2}
+.booking-close{position:absolute;top:12px;right:12px;width:42px;height:42px;border:1px solid var(--line);
+  border-radius:50%;background:var(--white);color:var(--text);font-size:26px;cursor:pointer}
+.booking-dialog .contact-buttons{margin:16px 0 22px;gap:8px}
+.booking-dialog .contact-btn{padding:8px 14px}
+.booking-form{display:grid;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
+.booking-form h3,.booking-hint{margin:0}
+.booking-form label{font-weight:600}
+.booking-form label span,.booking-hint{font-weight:normal;color:var(--text-soft)}
+.booking-form input,.booking-form select{box-sizing:border-box;width:100%;padding:10px;border:1px solid var(--line);
+  border-radius:8px;background:var(--white);color:var(--text);font:inherit}
+
+.booking-form .btn{justify-self:start;border:0;cursor:pointer}
+.hero-inner,.section-title,.section-lead,.publications-list>summary{text-align:center}
+.hero-title,.hero-sub,.section-lead,.faq,.publications-list,.pubs{margin-inline:auto}
+.about-grid,.topics-grid,.method-grid,.relation-box,.diplomas{max-width:900px;margin-inline:auto}
+.diplomas{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}
+.zapis .section-lead{margin-inline:auto}
+.footer-inner{justify-content:center;text-align:center}
+@media (max-width:920px){
+  .about-photo{margin-inline:auto;width:100%}
+}
+@media (max-width:520px){
+  .diplomas{grid-template-columns:minmax(0,1fr)}
+}
+.social-intro{background:var(--bg-soft)}.social-intro .section-lead{margin-bottom:18px}.social-intro .contact-buttons{justify-content:center;margin-top:0}
 </style>
 </head>
 <body>
@@ -301,7 +335,7 @@ section{padding:76px 0;scroll-margin-top:84px}
       <a href="#method">Метод</a>
       <a href="#price">Цена</a>
       <a href="#publications">Публикации</a>
-      <a class="nav-cta" href="#zapis">Записаться</a>
+      <a class="nav-cta" href="#zapis" data-booking>Записаться</a>
     </nav>
   </div>
 </header>
@@ -314,7 +348,7 @@ section{padding:76px 0;scroll-margin-top:84px}
     <div class="hero-inner">
       <h1 class="hero-title">Отношения, которые лечат</h1>
       <p class="hero-sub">Ольга Чайкина - психолог, кандидат психологических наук. Онлайн-консультации по всей России.</p>
-      <a class="hero-btn" href="#zapis">Записаться на консультацию</a>
+      <a class="hero-btn" href="#zapis" data-booking>Записаться на консультацию</a>
     </div>
   </section>
 
@@ -334,7 +368,8 @@ section{padding:76px 0;scroll-margin-top:84px}
             <li><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="10" fill="#7c8b72" opacity=".18"/><path d="M5.5 10.5l3 3 6-7" stroke="#7c8b72" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Бакалавр и магистр психологии с отличием, Южно-Уральский государственный университет.</span></li>
             <li><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="10" fill="#7c8b72" opacity=".18"/><path d="M5.5 10.5l3 3 6-7" stroke="#7c8b72" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Повышение квалификации по ОРКТ, Москва.</span></li>
             <li><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="10" fill="#7c8b72" opacity=".18"/><path d="M5.5 10.5l3 3 6-7" stroke="#7c8b72" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Победитель Всероссийской олимпиады «Я-профессионал» по психологическому консультированию два года подряд.</span></li>
-            <li><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="10" fill="#7c8b72" opacity=".18"/><path d="M5.5 10.5l3 3 6-7" stroke="#7c8b72" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Автор более 6 научных статей.</span></li>
+            <li><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="10" fill="#7c8b72" opacity=".18"/><path d="M5.5 10.5l3 3 6-7" stroke="#7c8b72" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Автор научных статей.</span></li>
+            <li><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="10" fill="#7c8b72" opacity=".18"/><path d="M5.5 10.5l3 3 6-7" stroke="#7c8b72" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Постоянно участвую в личной терапии и супервизии</span></li>
           </ul>
         </div>
       </div>
@@ -342,12 +377,24 @@ section{padding:76px 0;scroll-margin-top:84px}
   </section>
 
   <!-- дипломы -->
+  <section class="social-intro" id="social" aria-labelledby="social-title">
+    <div class="container">
+      <h2 class="section-title" id="social-title">Давайте познакомимся</h2>
+      <p class="section-lead">Если хочется познакомиться со мной до первой встречи, загляните на мою страницу во ВКонтакте или напишите мне в Telegram.</p>
+      <div class="contact-buttons">
+        <a class="contact-btn" href="https://vk.com/psy.olga.zatsepina" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#7c8b72"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm5.3 13.9c-.2.3-.5.3-1 .1-.6-.2-1.1-.6-1.6-1l-.3-.3c-1 .9-1.8 1.2-2.5 1.2h-.6c-.8 0-1.6-.6-2.3-1.2-1.5-1.3-3-3.9-3-5.5 0-.8.4-1 1-1 .5 0 .8 0 1.1.6l.2.6c.2.7.6 1.9 1 2.4.2.3.4.3.6 0 .1-.1.1-.8.1-1.5 0-.7-.1-1.2-.3-1.4-.3-.3-.8-.3-1-.3-.3-.3 0-.5.2-.8.4-.6 1-.9 2-.9.5 0 .9.1 1.1.2.5.4.5.6.5 1.9 0 .7 0 1.5.1 1.8.1.2.2.2.3 0 .4-.4 1-1.6 1.3-2.3l.2-.5c.2-.4.4-.5.9-.5h1c.5 0 .7.2.5.8-.6 1.6-2.6 4.5-2.9 4.8-.3.3 0 .5.5 1 .8.7 1.5 1.5 1.8 2 .4.7-.1.8-.4.6z"/></svg>ВКонтакте</a>
+        <a class="contact-btn" href="https://t.me/Psy_Olga_Chay" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#7c8b72"><path d="M21.6 3.5 2.8 10.8c-.8.3-.8.9-.1 1.1l4.8 1.5 1.8 5.6c.1.4.2.5.5.5s.5-.2.7-.4l2.3-2.2 4.8 3.6c.9.5 1.4.2 1.6-.8l3.2-15c.2-1-.3-1.5-.8-1.2ZM9.4 13l9.5-6c.4-.2.7-.1.4.2l-7.9 7.2-.3 3.3L9.4 13Z"/></svg>Telegram</a>
+      </div>
+    </div>
+  </section>
+
   <div class="anchor" id="diplomas"></div>
   <section>
     <div class="container">
       <h2 class="section-title">Дипломы</h2>
       <div class="diplomas">
         <figure class="diploma"><img src="img/diplom-1.jpg" alt="Диплом Ольги Чайкиной"></figure>
+        <figure class="diploma"><img src="img/diplom-novyy.jpg" alt="Диплом Ольги Чайкиной"></figure>
         <figure class="diploma"><img src="img/diplom-2.jpg" alt="Диплом Ольги Чайкиной"></figure>
         <figure class="diploma"><img src="img/diplom-3.jpg" alt="Диплом Ольги Чайкиной"></figure>
         <figure class="diploma"><img src="img/diplom-4.jpg" alt="Свидетельство об окончании аспирантуры"></figure>
@@ -436,14 +483,14 @@ section{padding:76px 0;scroll-margin-top:84px}
 
   <!-- цена -->
   <div class="anchor" id="price"></div>
-  <section>
+  <section class="price-section">
     <div class="container">
       <h2 class="section-title">Стоимость</h2>
       <div class="price-card">
         <div class="price-name">Консультация онлайн</div>
         <div class="price-value">5000 ₽</div>
         <div class="price-time">длительность 1,5 часа</div>
-        <a class="btn" href="#zapis">Записаться на консультацию</a>
+        <a class="btn" href="#zapis" data-booking>Записаться на консультацию</a>
       </div>
     </div>
   </section>
@@ -453,17 +500,28 @@ section{padding:76px 0;scroll-margin-top:84px}
   <section>
     <div class="container">
       <h2 class="section-title">Публикации</h2>
-      <p class="section-lead">Я не только практикую, но и занимаюсь наукой. Вот две мои статьи - можно прочитать целиком.</p>
+      <p class="section-lead">Я не только практикую, но и занимаюсь наукой. Вот мои статьи - можно почитать целиком.</p>
+      <details class="publications-list">
+        <summary>Список статей</summary>
       <div class="pubs">
+        <a class="pub" href="https://unipress.pro/catalog.php?aid=6257&amp;pid=287" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="3" width="18" height="16" rx="2.5" stroke="#7c8b72" stroke-width="1.6"/><path d="M6 8h10M6 12h10M6 16h6" stroke="#7c8b72" stroke-width="1.6" stroke-linecap="round"/></svg><span><b>Социально-психологические факторы субъективного благополучия родителей детей с ограниченными возможностями здоровья</b><br><small>Научное мнение · 2026 · № 6</small></span></a>
+        <a class="pub" href="https://lesgaft.spb.ru/sites/default/files/u263/upload/uz_no_4.pdf#page=278" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="3" width="18" height="16" rx="2.5" stroke="#7c8b72" stroke-width="1.6"/><path d="M6 8h10M6 12h10M6 16h6" stroke="#7c8b72" stroke-width="1.6" stroke-linecap="round"/></svg><span><b>Личностные качества женщин, занимающихся телесно-ориентированными практиками (йогой)</b><br><small>Ученые записки университета им. П. Ф. Лесгафта &#183; 2024 &#183; № 4 (230) &#183; с. 275–279</small></span></a>
+        <div class="pub"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="3" width="18" height="16" rx="2.5" stroke="#7c8b72" stroke-width="1.6"/><path d="M6 8h10M6 12h10M6 16h6" stroke="#7c8b72" stroke-width="1.6" stroke-linecap="round"/></svg><span><b>Обзор направлений коррекции негативного образа тела</b><br><small>Психология в меняющемся мире: проблемы, гипотезы, перспективы &#183; ЮУрГУ &#183; 2024 &#183; с. 203–208</small></span></div>
         <a class="pub" href="https://zatsepina.tilda.ws/mechanisms" target="_blank" rel="noopener">
           <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="3" width="18" height="16" rx="2.5" stroke="#7c8b72" stroke-width="1.6"/><path d="M6 8h10M6 12h10M6 16h6" stroke="#7c8b72" stroke-width="1.6" stroke-linecap="round"/></svg>
-          <span><b>Механизмы формирования эталонов телесности у активных пользователей социальных сетей</b></span>
+          <span><b>Механизмы формирования эталонов телесности у активных пользователей социальных сетей</b><br><small>Психология и социальная педагогика: современное состояние и перспективы развития · 2023 · с. 117–121</small></span>
         </a>
+        <a class="pub" href="https://www.researchgate.net/publication/388462590_Dinamika_izmenenia_parametrov_samovospriatia_obraza_tela_na_primere_zensin_rannej_i_srednej_vzroslosti" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="3" width="18" height="16" rx="2.5" stroke="#7c8b72" stroke-width="1.6"/><path d="M6 8h10M6 12h10M6 16h6" stroke="#7c8b72" stroke-width="1.6" stroke-linecap="round"/></svg><span><b>Динамика изменения параметров самовосприятия образа тела (на примере женщин ранней и средней взрослости)</b><br><small>Вестник Государственного университета просвещения. Серия: Психологические науки &#183; 2023 &#183; № 4 &#183; с. 81–89</small></span></a>
+        <a class="pub" href="https://www.riorpub.ru/ru/nauka/publications/article/6a9c166e32807fdbab874f67/kognitivnye-processy-kak-osnova-uspeshnogo-obucheniya-studentov-cifrovogo-pokoleniya/view" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="3" width="18" height="16" rx="2.5" stroke="#7c8b72" stroke-width="1.6"/><path d="M6 8h10M6 12h10M6 16h6" stroke="#7c8b72" stroke-width="1.6" stroke-linecap="round"/></svg><span><b>Когнитивные процессы как основа успешного обучения студентов цифрового поколения</b><br><small>Ученые записки университета им. П. Ф. Лесгафта &#183; 2023 &#183; № 11 (225) &#183; с. 550–555</small></span></a>
+        <div class="pub"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="3" width="18" height="16" rx="2.5" stroke="#7c8b72" stroke-width="1.6"/><path d="M6 8h10M6 12h10M6 16h6" stroke="#7c8b72" stroke-width="1.6" stroke-linecap="round"/></svg><span><b>Методологические основы изучения проблемы образа тела</b><br><small>Научный поиск &#183; ЮУрГУ &#183; 2023 &#183; с. 111–116</small></span></div>
+        <a class="pub" href="https://lesgaft.spb.ru/sites/default/files/u263/upload/uchenye_zapiski_2022_-_no11_213_compressed.pdf" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="3" width="18" height="16" rx="2.5" stroke="#7c8b72" stroke-width="1.6"/><path d="M6 8h10M6 12h10M6 16h6" stroke="#7c8b72" stroke-width="1.6" stroke-linecap="round"/></svg><span><b>Сравнительное исследование самовосприятия образа тела по гендерному признаку</b><br><small>Ученые записки университета им. П. Ф. Лесгафта &#183; 2022 &#183; № 11 (213) &#183; с. 656–660 &#183; PDF выпуска</small></span></a>
+        <a class="pub" href="https://sciup.org/vlijanie-socialnoj-seti-instagram-na-vosprijatie-obraza-tela-u-molodyh-zhenshhin-149137127" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="3" width="18" height="16" rx="2.5" stroke="#7c8b72" stroke-width="1.6"/><path d="M6 8h10M6 12h10M6 16h6" stroke="#7c8b72" stroke-width="1.6" stroke-linecap="round"/></svg><span><b>Влияние социальной сети Instagram на восприятие образа тела у молодых женщин</b><br><small>Общество: социология, психология, педагогика &#183; 2021 &#183; № 7 &#183; с. 57–61</small></span></a>
         <a class="pub" href="https://zatsepina.tilda.ws/identification" target="_blank" rel="noopener">
           <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="3" width="18" height="16" rx="2.5" stroke="#7c8b72" stroke-width="1.6"/><path d="M6 8h10M6 12h10M6 16h6" stroke="#7c8b72" stroke-width="1.6" stroke-linecap="round"/></svg>
-          <span><b>Идентификация с типом выбора творческой личности и психологические защиты «Я»</b></span>
+          <span><b>Идентификация с типом выбора творческой личности и психологические защиты «Я»</b><br><small>Психология в меняющемся мире: проблемы, гипотезы, исследования · ЮУрГУ · 2016 · с. 114–121</small></span>
         </a>
       </div>
+      </details>
     </div>
   </section>
 
@@ -473,16 +531,22 @@ section{padding:76px 0;scroll-margin-top:84px}
     <div class="container">
       <h2 class="section-title">Записаться на консультацию</h2>
       <p class="section-lead">Напишите мне удобным способом - договоримся о встрече. Приём проходит онлайн, поэтому начать можно из любого города.</p>
-      <div class="contact-buttons">
+      <a class="btn" href="#zapis" data-booking>Записаться</a>
+      <p id="booking-return-status" role="status" hidden>Спасибо! Заявка передана сервису. Если ответа нет, можно написать мне напрямую.</p>
+    </div>
+  </section>
+</main>
+
+<dialog class="booking-dialog" id="booking-dialog" aria-labelledby="booking-title">
+  <button type="button" class="booking-close" aria-label="Закрыть">×</button>
+  <h2 id="booking-title">Записаться на консультацию</h2>
+  <p>Выберите, как вам удобно связаться со мной.</p>
+  <div class="contact-buttons">
         <a class="contact-btn" href="https://wa.me/Psy_Olga_Chay" target="_blank" rel="noopener">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="#7c8b72"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.4.7-.4h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.1.2-.3.3-.1.6.1.3.7 1.1 1.4 1.8 1 .9 1.8 1.2 2 1.3.3.1.4.1.6-.1l.8-.9c.2-.3.4-.2.6-.1l2.1 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>
           Написать в WhatsApp
         </a>
-        <a class="contact-btn" href="https://t.me/Psy_Olga_Chay" target="_blank" rel="noopener">Написать в Telegram</a>
-        <a class="contact-btn" href="viber://chat?number=%2B79507329930">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="#7c8b72"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm4.8 12.4c-.1-.1-.6-.3-1.1-.5-.2-.1-.4-.1-.5 0l-.8 1c-.2.2-.4.3-.7.2-.5-.2-1-.5-1.4-.8-1.5-1.2-2.5-2.8-2.7-3-.1-.1-.1-.3 0-.5l.6-.7c.1-.1.1-.3 0-.5l-.4-1.2c-.1-.3-.2-.5-.4-.6-.2-.1-.4-.1-.6-.1h-.5c-.4 0-.9.1-1.2.6-.4.6-.6 1.2-.6 1.8 0 1.2.5 2.3 1.2 3.3 1.6 2.2 4.4 3.5 6.4 4 1.4.3 2.4.1 3-.1.5-.1 1.1-.5 1.3-1 .1-.3.1-.8.1-1 0-.3 0-.3-.3-.5z"/></svg>
-          Написать в Viber
-        </a>
+        <a class="contact-btn" href="https://t.me/Psy_Olga_Chay" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#7c8b72"><path d="M21.6 3.5 2.8 10.8c-.8.3-.8.9-.1 1.1l4.8 1.5 1.8 5.6c.1.4.2.5.5.5s.5-.2.7-.4l2.3-2.2 4.8 3.6c.9.5 1.4.2 1.6-.8l3.2-15c.2-1-.3-1.5-.8-1.2ZM9.4 13l9.5-6c.4-.2.7-.1.4.2l-7.9 7.2-.3 3.3L9.4 13Z"/></svg>Написать в Telegram</a>
         <a class="contact-btn" href="https://vk.com/psy.olga.zatsepina" target="_blank" rel="noopener">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="#7c8b72"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm5.3 13.9c-.2.3-.5.3-1 .1-.6-.2-1.1-.6-1.6-1l-.3-.3c-1 .9-1.8 1.2-2.5 1.2h-.6c-.8 0-1.6-.6-2.3-1.2-1.5-1.3-3-3.9-3-5.5 0-.8.4-1 1-1 .5 0 .8 0 1.1.6l.2.6c.2.7.6 1.9 1 2.4.2.3.4.3.6 0 .1-.1.1-.8.1-1.5 0-.7-.1-1.2-.3-1.4-.3-.3-.8-.3-1-.3-.3-.3 0-.5.2-.8.4-.6 1-.9 2-.9.5 0 .9.1 1.1.2.5.4.5.6.5 1.9 0 .7 0 1.5.1 1.8.1.2.2.2.3 0 .4-.4 1-1.6 1.3-2.3l.2-.5c.2-.4.4-.5.9-.5h1c.5 0 .7.2.5.8-.6 1.6-2.6 4.5-2.9 4.8-.3.3 0 .5.5 1 .8.7 1.5 1.5 1.8 2 .4.7-.1.8-.4.6z"/></svg>
           Написать ВКонтакте
@@ -492,9 +556,26 @@ section{padding:76px 0;scroll-margin-top:84px}
           Написать на почту
         </a>
       </div>
-    </div>
-  </section>
-</main>
+  <form class="booking-form" id="booking-form" method="post" action="https://formsubmit.co/oa.zatsep@gmail.com">
+    <input type="hidden" name="_subject" value="Новая заявка на консультацию">
+    <input type="hidden" name="_next" value="https://psy-olga-chay.github.io/?booking=sent#zapis">
+    <h3>Заполнить заявку</h3>
+    <label for="booking-name">Ваше имя</label>
+    <input id="booking-name" name="name" autocomplete="given-name" required maxlength="80">
+    <label for="booking-contact">Как с вами связаться</label>
+    <input id="booking-contact" name="contact" placeholder="Телефон, почта или ссылка на соц.сети" required maxlength="120">
+    <label for="booking-time">Удобное время <span>(по желанию)</span></label>
+    <select id="booking-time" name="preferred_time">
+      <option value="">Выбрать время</option>
+      <option value="Утро">Утро</option>
+      <option value="День">День</option>
+      <option value="Вечер">Вечер</option>
+    </select>
+    <p class="booking-hint">Я свяжусь с вами, чтобы договориться о встрече.</p>
+    <button class="btn" type="submit">Отправить заявку</button>
+    <p class="booking-hint" id="booking-preview-note" role="status" hidden></p>
+  </form>
+</dialog>
 
 <footer class="footer">
   <div class="footer-inner">
@@ -549,6 +630,53 @@ section{padding:76px 0;scroll-margin-top:84px}
   document.addEventListener('keydown',function(e){
     if(e.key==='Escape' && !lightbox.hidden){ closeLightbox(); }
   });
+})();
+</script>
+<script>
+(function () {
+  const dialog = document.getElementById('booking-dialog');
+  const form = document.getElementById('booking-form');
+  const closeButton = dialog.querySelector('.booking-close');
+  let opener;
+  document.querySelectorAll('[data-booking]').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      opener = link;
+      dialog.showModal();
+    });
+  });
+  closeButton.addEventListener('click', function () { dialog.close(); });
+  dialog.addEventListener('click', function (event) {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+  });
+  dialog.addEventListener('close', function () {
+    if (opener && opener.getClientRects().length) opener.focus();
+  });
+  form.addEventListener('submit', function (event) {
+    if (window.location.protocol === 'file:') {
+      event.preventDefault();
+      const note = document.getElementById('booking-preview-note');
+      note.textContent = 'Это версия для просмотра. Отправка будет доступна на опубликованном сайте после подтверждения почты.';
+      note.hidden = false;
+      return;
+    }
+    for (const key of ['name', 'contact']) {
+      const field = form.elements.namedItem(key);
+      field.value = field.value.trim();
+      if (!field.reportValidity()) {
+        event.preventDefault();
+        return;
+      }
+    }
+  });
+  if (new URLSearchParams(window.location.search).get('booking') === 'sent') {
+    const status = document.getElementById('booking-return-status');
+    status.hidden = false;
+  }
 })();
 </script>
 </body>
